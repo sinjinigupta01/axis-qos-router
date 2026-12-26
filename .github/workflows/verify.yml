@@ -1,0 +1,44 @@
+name: Verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [voq, single]
+    steps:
+      - uses: actions/checkout@v5
+      - name: Lint and regression
+        shell: bash
+        run: |
+          source setup.sh
+          make lint
+          python3 scripts/regress.py --arch ${{ matrix.arch }} --seeds 2
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: report-${{ matrix.arch }}
+          path: build_${{ matrix.arch }}/report.txt
+  mutation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - name: Every planted RTL bug must be detected
+        shell: bash
+        run: |
+          source setup.sh
+          python3 scripts/mutate.py
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: mutation-report
+          path: build_mut/report.txt

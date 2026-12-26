@@ -1,0 +1,13 @@
+rtl/axis_ingress.sv
+rtl/axis_ingress_voq.sv
+rtl/qos_arbiter.sv
+rtl/axis_egress.sv
+rtl/axis_router.sv
+sva/axis_protocol_sva.sv
+sva/ingress_checker.sv
+sva/voq_buffer_sva.sv
+sva/arbiter_checker.sv
+tb/router_ifs.sv
++incdir+tb
+tb/router_pkg.sv
+tb/tb_top.sv
