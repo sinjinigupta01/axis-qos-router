@@ -1,0 +1,1 @@
+Gate-level simulation of netlist.v: 10/10 runs pass

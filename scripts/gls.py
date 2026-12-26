@@ -17,7 +17,7 @@ pnr, out = ROOT / "build_pnr/voq", ROOT / "build_gls"
 out.mkdir(exist_ok=True)
 rest = [l for l in (ROOT / "filelist.f").read_text().splitlines() if l.startswith(("tb/", "+incdir")) or "protocol" in l]
 (out / "filelist.f").write_text("\n".join(["+define+GLS", str(pnr / "cells.v"), str(pnr / a.netlist)] + rest) + "\n")
-sim = out / "sim" if a.no_build else build(out, out / "filelist.f")
+sim = out / "sim" if a.no_build else build(out, out / "filelist.f", coverage=False)
 jobs = [(t, s) for t in TESTS if t != "load" for s in range(1, a.seeds + 1)]
 with ThreadPoolExecutor(os.cpu_count()) as pool:
     res = list(pool.map(lambda j: run(sim, *j, out / "runs" / f"{j[0]}_{j[1]}", timeout=1200), jobs))

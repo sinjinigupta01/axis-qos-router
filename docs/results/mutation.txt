@@ -1,25 +1,39 @@
-Mutation test: 24/24 planted bugs detected (unmodified RTL passes)
-   1 axis_ingress  beat FIFO reports full one entry early           caught by random_test, SVA_READY
-   2 axis_ingress  descriptor FIFO full is ignored                  caught by random_test, SVA_READY
-   3 axis_ingress  drop mode not latched at start of packet         caught by mode_switch_test, SVA_READY
-   4 axis_ingress  first illegal destination accepted               caught by error_test, SB_VERDICT
-   5 axis_ingress  oversize limit off by one                        caught by error_test, SB_VERDICT
-   6 axis_ingress  dropped packet not rolled back                   caught by error_test, SVA_READY
-   7 axis_ingress  drop state never ends                            caught by error_test, SB_VERDICT
-   8 axis_ingress  drop state survives reset                        caught by reset_test, SVA_HEAD
-   9 axis_ingress  packet state survives reset                      caught by reset_test, SB_UNEXPECTED
-  10 axis_ingress  wrong reason when oversize and full coincide     caught by lossy_test, SVA_EVT_CODE
-  11 axis_ingress  one-beat packet uses the previous destination    caught by random_test, SB_MISMATCH
-  12 axis_ingress  tkeep lost in the FIFO                           caught by smoke_test, SB_MISMATCH
-  13 axis_ingress  read pointer survives reset                      caught by reset_test, SB_MISMATCH
-  14 axis_ingress  tready high during reset                         caught by smoke_test, SVA_READY
-  15 qos_arbiter   priority ignored                                 caught by random_test, ARB_WINNER
-  16 qos_arbiter   starvation guard disabled                        caught by starvation_test, ARB_WINNER
-  17 qos_arbiter   round-robin pointer stuck                        caught by random_test, ARB_WINNER
-  18 qos_arbiter   winner keeps its starvation count                caught by random_test, ARB_WINNER
-  19 axis_egress   output overwritten while stalled                 caught by random_test, SVA_PAYLOAD_HELD
-  20 axis_egress   output QoS taken from port 0                     caught by smoke_test, SB_MISMATCH
-  21 axis_egress   source id from the wrong register                caught by random_test, SVA_SIDE_CONST
-  22 axis_egress   arbitration in the middle of a packet            caught by random_test, SVA_SIDE_CONST
-  23 axis_router   overflow drops not counted                       caught by lossy_test, SB_STATS
-  24 axis_router   only one destination bit decoded                 caught by smoke_test, SB_UNEXPECTED
+Mutation test: 38/38 planted bugs detected (unmodified RTL passes)
+   1 axis_ingress      beat FIFO reports full one entry early            caught by random_test, SVA_READY
+   2 axis_ingress      descriptor FIFO full is ignored                   caught by random_test, SVA_READY
+   3 axis_ingress      drop mode not latched at start of packet          caught by mode_switch_test, SVA_READY
+   4 axis_ingress      first illegal destination accepted                caught by error_test, SB_VERDICT
+   5 axis_ingress      oversize limit off by one                         caught by error_test, SB_VERDICT
+   6 axis_ingress      dropped packet not rolled back                    caught by error_test, SVA_READY
+   7 axis_ingress      drop state never ends                             caught by error_test, SB_VERDICT
+   8 axis_ingress      drop state survives reset                         caught by reset_test, SVA_HEAD
+   9 axis_ingress      packet state survives reset                       caught by reset_test, SVA_HEAD
+  10 axis_ingress      wrong reason when oversize and full coincide      caught by lossy_test, SVA_EVT_CODE
+  11 axis_ingress      one-beat packet uses the previous destination     caught by random_test, SVA_HEAD
+  12 axis_ingress      tkeep lost in the FIFO                            caught by smoke_test, SB_MISMATCH
+  13 axis_ingress      read pointer survives reset                       caught by reset_test, SB_MISMATCH
+  14 axis_ingress      tready high during reset                          caught by smoke_test, SVA_READY
+  15 qos_arbiter       priority ignored                                  caught by random_test, ARB_WINNER
+  16 qos_arbiter       starvation guard disabled                         caught by random_test, ARB_WINNER
+  17 qos_arbiter       round-robin pointer stuck                         caught by random_test, ARB_WINNER
+  18 qos_arbiter       winner keeps its starvation count                 caught by random_test, ARB_WINNER
+  19 axis_egress       output overwritten while stalled                  caught by random_test, SVA_PAYLOAD_HELD
+  20 axis_egress       output QoS taken from port 0                      caught by smoke_test, SB_MISMATCH
+  21 axis_egress       source id from the wrong register                 caught by random_test, SVA_SIDE_CONST
+  22 axis_egress       arbitration in the middle of a packet             caught by random_test, SVA_SIDE_CONST
+  23 axis_router       overflow drops not counted                        caught by lossy_test, SB_STATS
+  24 axis_ingress      only one destination bit decoded                  caught by smoke_test, SVA_HEAD
+  25 axis_router       QoS crossbar indices swapped                      caught by smoke_test, SB_MISMATCH
+  26 axis_ingress_voq  shared buffer reports full one slot early         caught by random_test, SVA_READY
+  27 axis_ingress_voq  slots of a dropped packet never freed             caught by error_test, VOQ_LEAK
+  28 axis_ingress_voq  slot leaked when two outputs read together        caught by random_test, VOQ_LEAK
+  29 axis_ingress_voq  packet lost when its queue empties the same cycle caught by random_test, VOQ_POP
+  30 axis_ingress_voq  missing link behind a single waiting packet       caught by random_test, VOQ_POP
+  31 axis_ingress_voq  tail points at the first beat, not the last       caught by random_test, SB_MISMATCH
+  32 axis_ingress_voq  partial-packet mask survives reset                caught by reset_test, VOQ_MASK
+  33 axis_ingress_voq  slots stay allocated after reset                  caught by reset_test, VOQ_LEAK
+  34 axis_ingress_voq  one-beat packet uses the previous QoS             caught by smoke_test, SB_MISMATCH
+  35 axis_ingress_voq  drop mode not latched at start of packet          caught by mode_switch_test, SVA_READY
+  36 axis_ingress_voq  first illegal destination accepted                caught by error_test, VOQ_LEAK
+  37 axis_ingress_voq  oversize limit off by one                         caught by error_test, VOQ_LEAK
+  38 axis_ingress_voq  drop state survives reset                         caught by reset_test, VOQ_LEAK

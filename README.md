@@ -23,7 +23,8 @@ flowchart LR
 | Regression | 110/110 runs pass (11 tests x 10 seeds), 147,922 packets checked |
 | Functional coverage | 179/179 bins, including source x destination x QoS |
 | RTL code coverage | line 22/22, branch 70/70, expression 156/157, toggle 3033/3086 |
-| Mutation testing | 38 planted RTL bugs, all must be detected; checked in CI |
+| Mutation testing | 38/38 planted RTL bugs detected, rechecked in CI on every push |
+| Gate-level simulation | 10/10 UVM tests pass on the synthesized SKY130 netlist (zero delay) |
 | Latency | 3 cycles, last beat in to first beat out, idle router |
 | Peak rate | 94.2% of line rate per output with 16-beat packets (one idle cycle between packets) |
 
