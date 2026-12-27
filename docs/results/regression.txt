@@ -1,4 +1,4 @@
-Regression (voq): 110/110 passed in 1406 s
+Regression (voq): 130/130 passed in 580 s
   smoke          10/10 passed
   random         10/10 passed
   error          10/10 passed
@@ -7,6 +7,8 @@ Regression (voq): 110/110 passed in 1406 s
   qos_order      10/10 passed
   starvation     10/10 passed
   reset          10/10 passed
+  reset_order    10/10 passed
+  sideband       10/10 passed
   perf           10/10 passed
   hol            10/10 passed
   load           10/10 passed
@@ -39,10 +41,10 @@ RTL code coverage (points hit / total)
   line                                 22/22    100.0%
   toggle                             3033/3086   98.3%
 Cover properties
-  dut.g_in[*].g_voq.u_ingress.u_chk.c_beats_full               375761
-  dut.g_in[*].g_voq.u_ingress.u_chk.c_simul                    478243
-  dut.g_in[*].g_voq.u_ingress.u_chk.g_voq_cov__DOT__c_parallel_read 93636
-  g_port[*].u_m_sva.c_back_to_back                             3090
-  g_port[*].u_m_sva.c_stall                                    288854
-  g_port[*].u_s_sva.c_back_to_back                             98584
-  g_port[*].u_s_sva.c_stall                                    345255
+  dut.g_in[*].g_voq.u_ingress.u_chk.c_beats_full               398246
+  dut.g_in[*].g_voq.u_ingress.u_chk.c_simul                    504156
+  dut.g_in[*].g_voq.u_ingress.u_chk.g_voq_cov__DOT__c_parallel_read 97445
+  g_port[*].u_m_sva.c_back_to_back                             3650
+  g_port[*].u_m_sva.c_stall                                    338556
+  g_port[*].u_s_sva.c_back_to_back                             103769
+  g_port[*].u_s_sva.c_stall                                    362518

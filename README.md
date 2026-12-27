@@ -20,11 +20,12 @@ flowchart LR
 
 | | |
 |---|---|
-| Regression | 110/110 runs pass (11 tests x 10 seeds), 147,922 packets checked |
+| Regression | 130/130 runs pass (13 tests x 10 seeds), 155,122 packets checked |
 | Functional coverage | 179/179 bins, including source x destination x QoS |
 | RTL code coverage | line 22/22, branch 70/70, expression 156/157, toggle 3033/3086 |
-| Mutation testing | 38/38 planted RTL bugs detected, rechecked in CI on every push |
-| Gate-level simulation | 10/10 UVM tests pass on the synthesized SKY130 netlist (zero delay) |
+| Hand-picked bugs | 38/38 planted RTL bugs detected, rechecked in CI on every push |
+| Automatic bug audit | 626 planted, 557 caught, 69 without visible effect, 0 missed |
+| Gate-level simulation | 10/10 UVM tests pass on the synthesized SKY130 netlist (zero delay). `reset_order_test` and `sideband_test` are newer and have run on RTL only |
 | Latency | 3 cycles, last beat in to first beat out, idle router |
 | Peak rate | 94.2% of line rate per output with 16-beat packets (one idle cycle between packets) |
 
@@ -70,6 +71,10 @@ Known limits: within one input and output pair, packets stay in arrival order, s
 | `tb/router_coverage.svh` | Routing, length, drop-reason and reset-timing crosses |
 
 `scripts/mutate.py` swaps correct RTL for one realistic bug at a time (missing rollback, slot leaked when two outputs read together, state that survives reset) and checks that a test fails.
+
+The hand-picked bugs only show that the bench catches what its author thought of. An automatic audit therefore plants every simple bug in the RTL: 407 with virtual output queues and 219 in the single-queue ingress. 557 were caught. For the other 69, [the list](https://github.com/sinjinigupta01/dv-regression-framework/blob/main/audit/accepted.json) says why the change has no visible effect. The first run found two situations that no test created, and both have a test now: `sideband_test` and `reset_order_test`.
+
+The [error log](docs/error_log.md) describes every error found in this project: what the code is for, what broke, why it happened and how it was fixed.
 
 ### A bug that simulation could not show
 

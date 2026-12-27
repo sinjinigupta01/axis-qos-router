@@ -3,7 +3,7 @@ import os, re, subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TESTS = ["smoke", "random", "error", "lossy", "mode_switch", "qos_order", "starvation", "reset", "perf", "hol", "load"]
+TESTS = ["smoke", "random", "error", "lossy", "mode_switch", "qos_order", "starvation", "reset", "reset_order", "sideband", "perf", "hol", "load"]
 
 
 def build(outdir, filelist, extra=(), coverage=True):
