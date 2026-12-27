@@ -80,6 +80,7 @@ module tb_top_cdc;
   bind axis_ingress_voq voq_buffer_sva #(.N(N), .DEPTH(DEPTH)) u_buf (.*, .model_beats(u_chk.stored + u_chk.partial));
   bind qos_arbiter  arbiter_checker #(.N(N), .QOS_W(QOS_W), .STARVE_LIMIT(STARVE_LIMIT)) u_chk (.*);
   bind cdc_async_fifo async_fifo_sva #(.W(W), .AW(AW)) u_sva (.*);
+  bind cdc_reset_sync reset_sync_sva #(.STAGES(STAGES)) u_rst_sva (.*);
 
   initial begin
     uvm_config_db#(int)::set(null, "uvm_test_top", "voq", 1);

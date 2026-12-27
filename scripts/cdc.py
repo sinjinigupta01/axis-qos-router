@@ -25,6 +25,8 @@ SIM_BUGS = [
   ("ready is high during reset", [("cdc_async_fifo", "wready <= 1'b0;", "wready <= 1'b1;")]),
   ("read pointer moves while the FIFO is empty", [("cdc_async_fifo", "(rvalid && rready)", "(rready)")]),
   ("write pointer moves while the FIFO is full", [("cdc_async_fifo", "(wvalid && wready);\n    wgray_n", "(wvalid);\n    wgray_n")]),
+  ("reset is released through one flop instead of two", [("cdc_reset_sync", "stage[STAGES-1]", "stage[STAGES-2]")]),
+  ("reset is released one clock early", [("cdc_reset_sync", "stage <= '0;", "stage <= STAGES'(1);")]),
 ]
 STRUCT_BUGS = [
   ("write pointer used without a synchronizer", [("cdc_async_fifo", "rgray_n != wgray_r", "rgray_n != wgray")]),
@@ -71,7 +73,7 @@ def sync_model(d, defines):
 
 def fifo(d, files):
     """Build the FIFO bench and run it at every clock ratio. Returns (summary lines, first failure)."""
-    sim = simulator(d, "tb_async_fifo", [*files, "sva/async_fifo_sva.sv"], ["+define+CDC_JITTER"])
+    sim = simulator(d, "tb_async_fifo", [*files, "sva/async_fifo_sva.sv", "sva/reset_sync_sva.sv"], ["+define+CDC_JITTER"])
     lines, bad = [], None
     for w, r in CLOCKS:
         for seed in (1, 2, 3):

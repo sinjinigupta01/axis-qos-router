@@ -21,6 +21,7 @@ module tb_async_fifo;
   cdc_reset_sync u_rr (.clk(rclk), .rst_n_in(rst_n), .rst_n_out(rrst_n));
   cdc_async_fifo #(.W(W), .AW(AW)) dut (.*);
   bind cdc_async_fifo async_fifo_sva #(.W(W), .AW(AW)) u_sva (.*);
+  bind cdc_reset_sync reset_sync_sva #(.STAGES(STAGES)) u_rst_sva (.*);
 
   always @(posedge wclk) begin
     if (rst_n && wvalid && wready) model.push_back(wdata);

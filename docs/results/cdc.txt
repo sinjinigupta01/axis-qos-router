@@ -31,6 +31,8 @@ Planted CDC bugs
   ready is high during reset                           caught in simulation, CDC_RESET
   read pointer moves while the FIFO is empty           caught in simulation, CDC_OVERFLOW
   write pointer moves while the FIFO is full           caught in simulation, CDC_DATA
+  reset is released through one flop instead of two    caught in simulation, CDC_RSYNC
+  reset is released one clock early                    caught in simulation, CDC_RSYNC
   write pointer used without a synchronizer            caught by the structural check, 80 violations
   logic between the source flop and the synchronizer   caught by the structural check, 280 violations
   one synchronizer flop instead of two                 caught by the structural check, 40 violations

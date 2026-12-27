@@ -12,6 +12,7 @@ sva/ingress_checker.sv
 sva/voq_buffer_sva.sv
 sva/arbiter_checker.sv
 sva/async_fifo_sva.sv
+sva/reset_sync_sva.sv
 tb/router_ifs.sv
 +incdir+tb
 tb/router_pkg.sv

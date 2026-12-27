@@ -26,7 +26,7 @@ flowchart LR
 | Hand-picked bugs | 38/38 planted RTL bugs detected, rechecked in CI on every push |
 | Automatic bug audit | 626 planted, 557 caught, 69 without visible effect, 0 missed |
 | Gate-level simulation | 10/10 UVM tests pass on the synthesized SKY130 netlist (zero delay). `reset_order_test` and `sideband_test` are newer and have run on RTL only |
-| Multi-clock version | Every port on its own clock: 9 clock domains, 0 structural CDC violations, 10/10 planted CDC bugs caught, 35/35 UVM runs pass ([details](docs/cdc.md)) |
+| Multi-clock version | Every port on its own clock: 9 clock domains, 0 structural CDC violations, 12/12 planted CDC bugs caught, 35/35 UVM runs pass ([details](docs/cdc.md)) |
 | Latency | 3 cycles, last beat in to first beat out, idle router |
 | Peak rate | 94.2% of line rate per output with 16-beat packets (one idle cycle between packets) |
 

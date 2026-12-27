@@ -12,6 +12,7 @@ Every real error found in this project: what the code is for, what went wrong, w
 | 4 | Testbench | Nobody checked who wins the first tie after a reset | No |
 | 5 | Audit tool | The comparison of missed bugs looked at meaningless data | No |
 | 6 | Layout | Detailed routing did not finish | Open |
+| 7 | Multi-clock tests | Nobody checked when a reset synchronizer releases | No |
 
 Entries 3 to 5 come from the bug audit of December 2026. It plants every simple RTL bug, one at a time, and lists the ones that no test notices (see [dv-regression-framework](https://github.com/sinjinigupta01/dv-regression-framework)). It found no bug in the router RTL.
 
@@ -65,3 +66,12 @@ Entries 3 to 5 come from the bug audit of December 2026. It plants every simple 
 - **What broke:** there is no final layout, so no final timing or power is claimed. The 125 MHz figure is an estimate before routing.
 - **What did not break:** synthesis, placement and the gate-level simulation of the synthesized netlist.
 - **Status:** see [pnr/README.md](../pnr/README.md).
+
+## 7. The release of the reset synchronizers was not checked
+
+- **Purpose of the code:** `rtl/cdc/cdc_reset_sync.sv` releases reset in each clock domain on a fixed clock edge, after two or four flops.
+- **Error:** no check looked at that edge. The structural check only asked whether a reset comes from a reset synchronizer, not from which of its flops.
+- **What broke:** nothing in the design. Planted bugs that release reset through one flop, or one clock early, passed the FIFO bench and the structural check.
+- **What did not break:** the FIFO itself. 78 of 84 automatically planted bugs were caught, and the other three misses have no visible effect.
+- **Why it happened:** simulation has no metastability, so one flop works as well as two there. The purpose of the second flop cannot be seen in the data.
+- **Fix:** `sva/reset_sync_sva.sv` counts the clock edges and is bound into every reset synchronizer. All three bugs are caught now, and two of them are in the list that CI plants on every push.

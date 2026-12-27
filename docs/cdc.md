@@ -31,7 +31,8 @@ flowchart LR
 | `sva/async_fifo_sva.sv` | Pointers change one bit at a time, no overflow, no underflow, output stable while stalled |
 | `tb/cdc/tb_async_fifo.sv` | Data order at six clock ratios, with random stalls and resets of random length |
 | `tb/cdc/tb_top_cdc.sv` | Seven tests of the existing UVM environment on nine unrelated clocks, new periods and phases for every seed |
-| Planted bugs | Ten typical CDC mistakes, each must be caught |
+| `sva/reset_sync_sva.sv` | Every reset synchronizer asserts at once and releases on exactly the planned clock edge |
+| Planted bugs | Twelve typical CDC mistakes, each must be caught |
 
 ### Making simulation show the problem
 
