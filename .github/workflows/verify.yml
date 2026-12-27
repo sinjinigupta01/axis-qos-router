@@ -42,3 +42,18 @@ jobs:
         with:
           name: mutation-report
           path: build_mut/report.txt
+  cdc:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - name: Clock domain crossings
+        shell: bash
+        run: |
+          source setup.sh
+          python3 scripts/cdc.py --seeds 2
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: cdc-report
+          path: build_cdc/report.txt

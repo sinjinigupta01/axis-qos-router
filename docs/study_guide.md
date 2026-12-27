@@ -18,6 +18,13 @@ Work through this before presenting the project as yours. Read in this order: `r
 12. **Why does 16-beat traffic gain least from virtual queues?** The buffer holds two such packets, so there is rarely another packet to serve.
 13. **Why did the counters disappear in synthesis?** See "A bug that simulation could not show" in the README. Lesson: check the flip-flop count and read synthesis warnings.
 14. **What would you do next?** A per-output cap in the shared buffer, one read port per input with a matching scheduler (iSLIP) to save area, removing the idle cycle, a formal proof of the arbiter bound.
+15. **Why Gray code for the FIFO pointers?** Each pointer bit is synchronized on its own and may arrive one clock earlier or later than the others. In Gray code only one bit changes per step, so the result is the old or the new pointer, never a third value.
+16. **Why is the FIFO data not synchronized?** It does not need to be. The slot was written before the pointer that announces it crossed, and it is not written again until the read pointer has crossed back.
+17. **Is a late pointer dangerous?** No. The write side sees the FIFO fuller than it is and the read side sees it emptier. Both only wait longer.
+18. **Why invert the top two bits for full?** The writer is exactly one lap ahead. In Gray code that differs from the read pointer in the two highest bits. In binary it would be one bit.
+19. **Does a 2-flop synchronizer remove metastability?** No. It gives the first flop one clock to settle, which makes a failure very rare (MTBF). The price is that the arrival time is uncertain by one clock.
+20. **Why can simulation miss a wrong crossing?** Plain RTL always samples cleanly. See the experiment in [cdc.md](cdc.md), including the case where the data stayed correct and only an assertion caught the bug.
+21. **Why does the core reset get two extra flops?** The core uses a synchronous reset, so assertion must also happen on a clock edge. The asynchronous flops in the FIFOs are safe with immediate assertion.
 
 ## Exercises to make it yours
 

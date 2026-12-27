@@ -1,0 +1,46 @@
+Structure: 9 clock domains, 0 violations
+   1232 FIFO data, protected by pointers
+     80 pointer bit into a 2-flop synchronizer
+     22 reset pin into a reset synchronizer
+      1 synchronized reset into core_rst_q
+Counter synchronized bit by bit: received values that never existed, of 20000
+  plain RTL synchronizer      binary     0   Gray     0
+  random-delay synchronizer   binary   332   Gray     0
+FIFO bench: 18/18 runs passed
+  write 10000 ps, read  7300 ps, seed 1: words=9004 resets=15 full=4329 empty=8771
+  write 10000 ps, read  7300 ps, seed 2: words=9006 resets=15 full=3028 empty=10445
+  write 10000 ps, read  7300 ps, seed 3: words=9006 resets=15 full=5671 empty=10788
+  write  3000 ps, read 20011 ps, seed 1: words=9001 resets=15 full=109491 empty=245
+  write  3000 ps, read 20011 ps, seed 2: words=9001 resets=15 full=161226 empty=134
+  write  3000 ps, read 20011 ps, seed 3: words=9001 resets=15 full=99454 empty=151
+  write 20011 ps, read  3000 ps, seed 1: words=9001 resets=15 full=51 empty=89295
+  write 20011 ps, read  3000 ps, seed 2: words=9003 resets=15 full=43 empty=69181
+  write 20011 ps, read  3000 ps, seed 3: words=9001 resets=15 full=22 empty=62349
+  write  4999 ps, read  5003 ps, seed 1: words=9011 resets=15 full=7607 empty=7570
+  write  4999 ps, read  5003 ps, seed 2: words=9009 resets=15 full=4813 empty=8779
+  write  4999 ps, read  5003 ps, seed 3: words=9013 resets=15 full=7220 empty=9791
+  write  5000 ps, read  5000 ps, seed 1: words=9015 resets=15 full=5568 empty=6003
+  write  5000 ps, read  5000 ps, seed 2: words=9011 resets=15 full=7445 empty=6535
+  write  5000 ps, read  5000 ps, seed 3: words=9014 resets=15 full=7123 empty=5991
+  write 13337 ps, read  4129 ps, seed 1: words=9007 resets=15 full=470 empty=33206
+  write 13337 ps, read  4129 ps, seed 2: words=9005 resets=15 full=929 empty=28841
+  write 13337 ps, read  4129 ps, seed 3: words=9002 resets=15 full=1119 empty=26540
+Planted CDC bugs
+  pointers cross in binary instead of Gray code        caught in simulation, CDC_GRAY
+  full test inverts one pointer bit instead of two     caught in simulation, CDC_OVERFLOW
+  ready is high during reset                           caught in simulation, CDC_RESET
+  read pointer moves while the FIFO is empty           caught in simulation, CDC_OVERFLOW
+  write pointer moves while the FIFO is full           caught in simulation, CDC_DATA
+  write pointer used without a synchronizer            caught by the structural check, 80 violations
+  logic between the source flop and the synchronizer   caught by the structural check, 280 violations
+  one synchronizer flop instead of two                 caught by the structural check, 40 violations
+  core uses the raw reset pin                          caught by the structural check, 1396 violations
+  FIFO reset comes from another clock domain           caught by the structural check, 84 violations
+UVM on nine unrelated clocks: 35/35 runs passed, 22411 packets checked
+  smoke        5/5
+  random       5/5
+  error        5/5
+  lossy        5/5
+  starvation   5/5
+  reset        5/5
+  sideband     5/5

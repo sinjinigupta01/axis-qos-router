@@ -6,14 +6,14 @@ ROOT = Path(__file__).resolve().parent.parent
 TESTS = ["smoke", "random", "error", "lossy", "mode_switch", "qos_order", "starvation", "reset", "reset_order", "sideband", "perf", "hol", "load"]
 
 
-def build(outdir, filelist, extra=(), coverage=True):
+def build(outdir, filelist, extra=(), coverage=True, top="tb_top"):
     uvm = os.environ.get("UVM_HOME")
     if not uvm or not Path(uvm, "uvm_pkg.sv").exists():
         raise SystemExit("Set UVM_HOME to the src folder of the Verilator-ready UVM library (see README).")
     cmd = ["verilator", "--binary", "--timing", "--assert", *(["--coverage"] if coverage else []), "-j", str(os.cpu_count()),
            "--timescale", "1ns/1ps", "-Wno-fatal", "-Wno-lint", "-Wno-style",
            "+define+UVM_NO_DPI", f"+incdir+{uvm}", f"{uvm}/uvm_pkg.sv", *extra, "-f", str(filelist),
-           "--top", "tb_top", "-CFLAGS", "-O1 -fcoroutines -std=c++20", "--Mdir", str(outdir), "-o", "sim"]
+           "--top", top, "-CFLAGS", "-O1 -fcoroutines -std=c++20", "--Mdir", str(outdir), "-o", "sim"]
     Path(outdir).mkdir(parents=True, exist_ok=True)
     with open(Path(outdir, "build.log"), "w") as log:
         if subprocess.run(cmd, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT).returncode:

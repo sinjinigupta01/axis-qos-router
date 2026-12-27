@@ -26,6 +26,7 @@ flowchart LR
 | Hand-picked bugs | 38/38 planted RTL bugs detected, rechecked in CI on every push |
 | Automatic bug audit | 626 planted, 557 caught, 69 without visible effect, 0 missed |
 | Gate-level simulation | 10/10 UVM tests pass on the synthesized SKY130 netlist (zero delay). `reset_order_test` and `sideband_test` are newer and have run on RTL only |
+| Multi-clock version | Every port on its own clock: 9 clock domains, 0 structural CDC violations, 10/10 planted CDC bugs caught, 35/35 UVM runs pass ([details](docs/cdc.md)) |
 | Latency | 3 cycles, last beat in to first beat out, idle router |
 | Peak rate | 94.2% of line rate per output with 16-beat packets (one idle cycle between packets) |
 
@@ -76,6 +77,10 @@ The hand-picked bugs only show that the bench catches what its author thought of
 
 The [error log](docs/error_log.md) describes every error found in this project: what the code is for, what broke, why it happened and how it was fixed.
 
+### Clock domain crossings
+
+The router core has a single clock. `rtl/cdc/axis_router_cdc.sv` is an optional wrapper that puts an asynchronous FIFO with Gray-coded pointers on every port, so that each port can use its own clock. Seven of the UVM tests run on it with nine unrelated clocks and a synchronizer model that adds random delay. [docs/cdc.md](docs/cdc.md) lists every crossing, how it is protected and what is not verified yet.
+
 ### A bug that simulation could not show
 
 The statistics counters were first written with a variable index on the left side of the assignment. All simulations passed. Yosys, however, read that form as conflicting drivers and removed all 512 counter flip-flops with only a warning. The counters are now written one per outcome, and `pnr/run.py` stops on any driver conflict or undefined constant.
@@ -90,6 +95,7 @@ make lint
 make regress SEEDS=1    # virtual output queues
 make regress-single SEEDS=1
 make mutate
+make cdc SEEDS=1        # clock domain crossings
 ```
 
 The first build compiles all of UVM and takes several minutes. For synthesis and layout see [pnr/README.md](pnr/README.md); for design questions and answers see the [study guide](docs/study_guide.md).
